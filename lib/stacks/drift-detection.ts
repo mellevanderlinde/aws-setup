@@ -39,7 +39,7 @@ export class DriftDetectionStack extends Stack {
       functionName: projectName,
       loggingFormat: LoggingFormat.JSON,
       logGroup,
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       systemLogLevelV2: SystemLogLevel.WARN,
       timeout: Duration.minutes(1),
     })
