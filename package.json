@@ -23,12 +23,12 @@
     "@types/node": "^26.6.12",
     "aws-sdk-client-mock": "^4.1.0",
     "constructs": "^10.8.1",
-    "dotenv": "^17.4.2",
+    "dotenv": "^18.0.1",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.12",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "release": {
