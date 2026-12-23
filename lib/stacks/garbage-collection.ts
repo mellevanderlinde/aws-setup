@@ -38,9 +38,9 @@ export class GarbageCollectionStack extends Stack {
             commands: regions.map(region => `cdk gc aws://${this.account}/${region} --unstable=gc --confirm=false --created-buffer-days=0`),
           },
           install: {
-            'commands': ['npm install -g aws-cdk@2.1121.0'],
+            'commands': ['npm install -g aws-cdk@2.1152.0'],
             'runtime-versions': {
-              nodejs: 24,
+              nodejs: 26,
             },
           },
         },
@@ -48,7 +48,7 @@ export class GarbageCollectionStack extends Stack {
       }),
       concurrentBuildLimit: 1,
       environment: {
-        buildImage: LinuxArmBuildImage.AMAZON_LINUX_2_STANDARD_3_0,
+        buildImage: LinuxArmBuildImage.AMAZON_LINUX_2023_STANDARD_4_0,
         computeType: ComputeType.SMALL,
       },
       logging: {
