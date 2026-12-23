@@ -11,7 +11,9 @@ describe('removalPolicyDestroyAspect', () => {
   beforeEach(() => {
     app = new App()
     stack = new Stack(app, 'Stack')
-    new Table(stack, 'Table', { partitionKey: { name: 'id', type: AttributeType.STRING } })
+    new Table(stack, 'Table', {
+      partitionKey: { name: 'id', type: AttributeType.STRING },
+    })
   })
 
   it('has no destroy removal policy by default', () => {

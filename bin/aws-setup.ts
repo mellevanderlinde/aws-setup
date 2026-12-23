@@ -17,14 +17,20 @@ const app = new App()
 
 const stackProps = {
   email: z.email().parse(getEnv('EMAIL')),
-  env: { account: getEnv('ACCOUNT_ID'), region: 'eu-west-1' },
+  env: {
+    account: getEnv('ACCOUNT_ID'),
+    region: 'eu-west-1',
+  },
 }
 
 Aspects.of(app).add(new RemovalPolicyDestroyAspect())
 
 async function run(): Promise<void> {
   const { identityStoreId, instanceArn } = await getInstance()
-  const userId = await getUserId({ identityStoreId, username: getEnv('USERNAME') })
+  const userId = await getUserId({
+    identityStoreId,
+    username: getEnv('USERNAME'),
+  })
 
   new IdentityCenterStack(app, 'IdentityCenterStack', { instanceArn, userId, ...stackProps })
   new BudgetStack(app, 'BudgetStack', stackProps)

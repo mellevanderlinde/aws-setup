@@ -13,10 +13,20 @@ describe('getStacks', () => {
   it('should return stack names', async () => {
     cloudformationMock
       .on(ListStacksCommand)
-      .resolvesOnce({ StackSummaries: [
-        { CreationTime: new Date(), StackName: 'stack-1', StackStatus: 'CREATE_COMPLETE' },
-        { CreationTime: new Date(), StackName: 'stack-2', StackStatus: 'UPDATE_COMPLETE' },
-      ] })
+      .resolvesOnce({
+        StackSummaries: [
+          {
+            CreationTime: new Date(),
+            StackName: 'stack-1',
+            StackStatus: 'CREATE_COMPLETE',
+          },
+          {
+            CreationTime: new Date(),
+            StackName: 'stack-2',
+            StackStatus: 'UPDATE_COMPLETE',
+          },
+        ],
+      })
 
     const stacks = await getStacks('us-east-1')
 
@@ -26,10 +36,20 @@ describe('getStacks', () => {
   it('should exclude CDKToolkit', async () => {
     cloudformationMock
       .on(ListStacksCommand)
-      .resolvesOnce({ StackSummaries: [
-        { CreationTime: new Date(), StackName: 'CDKToolkit', StackStatus: 'CREATE_COMPLETE' },
-        { CreationTime: new Date(), StackName: 'other-stack', StackStatus: 'UPDATE_COMPLETE' },
-      ] })
+      .resolvesOnce({
+        StackSummaries: [
+          {
+            CreationTime: new Date(),
+            StackName: 'CDKToolkit',
+            StackStatus: 'CREATE_COMPLETE',
+          },
+          {
+            CreationTime: new Date(),
+            StackName: 'other-stack',
+            StackStatus: 'UPDATE_COMPLETE',
+          },
+        ],
+      })
 
     const stacks = await getStacks('us-east-1')
 
@@ -52,9 +72,15 @@ describe('getStacks', () => {
   it('should throw when StackName is undefined', async () => {
     cloudformationMock
       .on(ListStacksCommand)
-      .resolvesOnce({ StackSummaries: [
-        { CreationTime: new Date(), StackName: undefined, StackStatus: 'CREATE_COMPLETE' },
-      ] })
+      .resolvesOnce({
+        StackSummaries: [
+          {
+            CreationTime: new Date(),
+            StackName: undefined,
+            StackStatus: 'CREATE_COMPLETE',
+          },
+        ],
+      })
 
     await expect(getStacks('eu-west-1')).rejects.toThrow('Value is undefined')
   })

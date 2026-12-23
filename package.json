@@ -15,10 +15,10 @@
     "@aws-sdk/client-identitystore": "^3.1119.0",
     "@aws-sdk/client-sns": "^3.1119.0",
     "@aws-sdk/client-sso-admin": "^3.1119.0",
-    "aws-cdk-lib": "^2.266.0"
+    "aws-cdk-lib": "^2.279.0"
   },
   "devDependencies": {
-    "@ml/eslint-config": "github:mellevanderlinde/eslint-config#v1.8.1",
+    "@ml/eslint-config": "github:mellevanderlinde/eslint-config#v1.8.3",
     "@types/aws-lambda": "^8.10.162",
     "@types/node": "^26.4.0",
     "aws-sdk-client-mock": "^4.1.0",

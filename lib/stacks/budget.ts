@@ -13,7 +13,9 @@ export class BudgetStack extends Stack {
         notificationType: 'ACTUAL',
         threshold,
       },
-      subscribers: [{ address: props.email, subscriptionType: 'EMAIL' }],
+      subscribers: [
+        { address: props.email, subscriptionType: 'EMAIL' },
+      ],
     })
 
     new CfnBudget(this, 'Budget', {

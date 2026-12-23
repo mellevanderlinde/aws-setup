@@ -51,7 +51,9 @@ export class GarbageCollectionStack extends Stack {
         buildImage: LinuxArmBuildImage.AMAZON_LINUX_2_STANDARD_3_0,
         computeType: ComputeType.SMALL,
       },
-      logging: { cloudWatch: { logGroup } },
+      logging: {
+        cloudWatch: { logGroup },
+      },
       projectName,
       timeout: Duration.minutes(5),
     })
@@ -90,7 +92,12 @@ export class GarbageCollectionStack extends Stack {
 
     project.addToRolePolicy(
       new PolicyStatement({
-        actions: ['ecr:ListImages', 'ecr:DescribeImages', 'ecr:BatchGetImage', 'ecr:BatchDeleteImage'],
+        actions: [
+          'ecr:ListImages',
+          'ecr:DescribeImages',
+          'ecr:BatchGetImage',
+          'ecr:BatchDeleteImage',
+        ],
         resources: [`arn:aws:ecr:${region}:${this.account}:repository/cdk-hnb659fds-container-assets-${this.account}-${region}`],
       }),
     )
