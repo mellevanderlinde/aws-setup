@@ -1,6 +1,7 @@
 import { App, Aspects } from 'aws-cdk-lib'
 import { config } from 'dotenv'
 import { z } from 'zod'
+import { AuditStack } from '../lib/stacks/audit'
 import { BudgetStack } from '../lib/stacks/budget'
 import { DriftDetectionStack } from '../lib/stacks/drift-detection'
 import { GarbageCollectionStack } from '../lib/stacks/garbage-collection'
@@ -29,6 +30,7 @@ async function run(): Promise<void> {
   new BudgetStack(app, 'BudgetStack', stackProps)
   new GarbageCollectionStack(app, 'GarbageCollectionStack', stackProps)
   new DriftDetectionStack(app, 'DriftDetectionStack', stackProps)
+  new AuditStack(app, 'AuditStack', stackProps)
 }
 
 run()
