@@ -6,6 +6,7 @@ This repository contains stacks to setup my AWS account. This includes:
 - Identity Center, which sets up a permission set with developer access.
 - Garbage collection, which periodically removes old CDK assets.
 - Drift detection, which periodically detects if CloudFormation stacks have drifted from its expected template.
+- Audit, which records AWS account activity in CloudTrail.
 
 ## Setup
 
