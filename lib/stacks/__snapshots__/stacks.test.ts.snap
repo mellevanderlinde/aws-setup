@@ -341,6 +341,45 @@ exports[`stacks > budget stack matches snapshot 1`] = `
               },
             ],
           },
+          {
+            "Notification": {
+              "ComparisonOperator": "GREATER_THAN",
+              "NotificationType": "ACTUAL",
+              "Threshold": 1500,
+            },
+            "Subscribers": [
+              {
+                "Address": "email@example.com",
+                "SubscriptionType": "EMAIL",
+              },
+            ],
+          },
+          {
+            "Notification": {
+              "ComparisonOperator": "GREATER_THAN",
+              "NotificationType": "ACTUAL",
+              "Threshold": 2000,
+            },
+            "Subscribers": [
+              {
+                "Address": "email@example.com",
+                "SubscriptionType": "EMAIL",
+              },
+            ],
+          },
+          {
+            "Notification": {
+              "ComparisonOperator": "GREATER_THAN",
+              "NotificationType": "ACTUAL",
+              "Threshold": 5000,
+            },
+            "Subscribers": [
+              {
+                "Address": "email@example.com",
+                "SubscriptionType": "EMAIL",
+              },
+            ],
+          },
         ],
       },
       "Type": "AWS::Budgets::Budget",

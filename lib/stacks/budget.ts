@@ -30,6 +30,9 @@ export class BudgetStack extends Stack {
         createNotification(100),
         createNotification(500),
         createNotification(1000),
+        createNotification(1500),
+        createNotification(2000),
+        createNotification(5000),
       ],
     })
   }
